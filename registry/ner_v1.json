@@ -1,0 +1,48 @@
+{
+  "profile_id": "ner_v1",
+  "validation_policy": "strict",
+  "sampling_ratio": 0.05,
+  "steps": [
+    {
+      "type": "file_structure",
+      "params": {
+        "required_files": ["metadata.json", "annotations.parquet"]
+      }
+    },
+    {
+      "type": "schema",
+      "params": {
+        "file": "annotations.parquet",
+        "columns": {
+          "text": "string",
+          "entities": "object"
+        },
+        "strict": true
+      }
+    },
+    {
+      "type": "ner_format",
+      "params": {
+        "file": "annotations.parquet",
+        "column": "entities"
+      }
+    },
+    {
+      "type": "regex",
+      "params": {
+        "file": "metadata.json",
+        "field": "session_guid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      }
+    },
+    {
+      "type": "range",
+      "params": {
+        "file": "annotations.parquet",
+        "column": "confidence_score",
+        "min": 0.0,
+        "max": 1.0
+      }
+    }
+  ]
+}

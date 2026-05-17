@@ -1,0 +1,25 @@
+{
+  "profile_id": "text_classification_v1",
+  "validation_policy": "strict",
+  "sampling_ratio": 0.05,
+  "steps": [
+    {
+      "type": "file_structure",
+      "params": {
+        "required_files": ["train.parquet", "test.parquet"]
+      }
+    },
+    {
+      "type": "schema",
+      "params": {
+        "file": "train.parquet",
+        "columns": {
+          "text": "string",
+          "label": "int",
+          "zira": "string"
+        },
+        "strict": true
+      }
+    }
+  ]
+}

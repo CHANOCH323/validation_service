@@ -1,0 +1,15 @@
+name: Data validation on commit
+on:
+  pre-commit:
+    branches: ["main", "master"]
+hooks:
+  - id: validate_dataset
+    type: webhook
+    description: Run config-driven validation before commit lands on protected branches
+    properties:
+      url: "http://validation-service:8080/webhook/validate"
+      timeout: 5m
+      query_params:
+        deadwood: ""
+      headers:
+        Content-Type: "application/json"

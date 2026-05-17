@@ -1,0 +1,12 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.10.0
+pydantic-settings>=2.6.0
+lakefs-sdk>=1.81.0
+pandera>=0.20.0
+pyarrow>=18.0.0
+pandas>=2.2.0
+numpy>=2.0.0
+httpx>=0.28.0
+fsspec>=2024.10.0
+python-multipart>=0.0.12
